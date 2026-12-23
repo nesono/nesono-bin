@@ -47,6 +47,7 @@ return {
 		map("n", "<leader>oq", "<cmd>Obsidian quick_switch<cr>", { desc = "Quick switch Obsidian notes" })
 		map("n", "<leader>os", "<cmd>Obsidian search<cr>", { desc = "Search Obsidian notes" })
 		map("n", "<leader>on", "<cmd>Obsidian new<cr>", { desc = "New Obsidian note" })
+		map("x", "<leader>ol", "<cmd>Obsidian link<cr>", { desc = "Link selection to Obsidian note" })
 	end,
 	version = "*", -- recommended, use latest release instead of latest commit
 	lazy = true,
