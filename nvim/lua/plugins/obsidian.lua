@@ -4,10 +4,15 @@ vault = vim.fs.normalize(vault and vault ~= "" and vault or "~/Documents/obsidia
 return {
 	"obsidian-nvim/obsidian.nvim",
 	cond = vim.fn.isdirectory(vault) == 1,
+	cmd = "Obsidian",
 	init = function()
-		require("config.usage").map("n", "<leader>ov", function()
+		local map = require("config.usage").map
+		map("n", "<leader>ov", function()
 			require("oil").open(vault)
 		end, { desc = "Open Obsidian vault" })
+		map("n", "<leader>oq", "<cmd>Obsidian quick_switch<cr>", { desc = "Quick switch Obsidian notes" })
+		map("n", "<leader>os", "<cmd>Obsidian search<cr>", { desc = "Search Obsidian notes" })
+		map("n", "<leader>on", "<cmd>Obsidian new<cr>", { desc = "New Obsidian note" })
 	end,
 	version = "*", -- recommended, use latest release instead of latest commit
 	lazy = true,

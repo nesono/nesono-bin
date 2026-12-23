@@ -52,8 +52,15 @@ picker; fzf-lua is not required. This plugin requires Neovim 0.11 or newer and
 `ripgrep` for search. Use commands such as `:Obsidian quick_switch` and
 `:Obsidian search`.
 
-In Neovim, press `<Space>ov` in normal mode to open the Obsidian vault in Oil.
-The shortcut is available when the vault directory exists.
+When the vault directory exists, these Neovim shortcuts work in normal mode
+even before you open a Markdown file.
+
+| Shortcut | Action |
+| --- | --- |
+| `<Space>ov` | Open the vault in Oil |
+| `<Space>oq` | Switch notes by name |
+| `<Space>os` | Search note contents |
+| `<Space>on` | Create a note |
 
 Neovim uses `~/Documents/obsidian/` as the default Obsidian vault. To use a
 different directory on a machine, set `OBSIDIAN_VAULT` in that machine's local
