@@ -62,6 +62,10 @@ even before you open a Markdown file.
 | `<Space>os` | Search note contents |
 | `<Space>on` | Create a note |
 
+Neovim folds YAML front matter at the top of vault notes into a single
+metadata line. With the cursor on that line, use `za` to toggle the fold,
+`zo` to open it, or `zc` to close it.
+
 Neovim uses `~/Documents/obsidian/` as the default Obsidian vault. To use a
 different directory on a machine, set `OBSIDIAN_VAULT` in that machine's local
 shell configuration (for example, `~/.zshrc`):
