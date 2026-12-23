@@ -106,6 +106,10 @@ local function move(buf, from, to, source)
 end
 
 function M.open()
+	local ok, snacks = pcall(require, "snacks")
+	if not ok then
+		return warn("Move File requires folke/snacks.nvim. Check your plugin configuration and run :Lazy install.")
+	end
 	local buf = api.nvim_get_current_buf()
 	local from = api.nvim_buf_get_name(buf)
 	local source = uv.fs_lstat(from)
@@ -115,7 +119,7 @@ function M.open()
 	vim.cmd("checktime " .. buf)
 	local root = root_for(from)
 	local original = fs.basename(from)
-	return Snacks.picker.pick({
+	return snacks.picker.pick({
 		title = "Move / Rename · " .. vim.fn.fnamemodify(root, ":~"),
 		layout = "select",
 		live = true,

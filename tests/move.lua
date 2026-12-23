@@ -1,7 +1,9 @@
 -- From the repository root with Snacks installed: nvim --headless -u NONE -i NONE -l tests/move.lua
 vim.opt.rtp:prepend(vim.env.SNACKS or vim.fn.stdpath("data") .. "/lazy/snacks.nvim")
 vim.opt.rtp:prepend(vim.fn.getcwd() .. "/nvim")
-require("snacks").setup({ picker = { enabled = true } })
+local ok, snacks = pcall(require, "snacks")
+assert(ok, "Move tests require folke/snacks.nvim. Run :Lazy install or set SNACKS to the plugin directory.")
+snacks.setup({ picker = { enabled = true } })
 
 local dir = vim.fn.tempname()
 vim.fn.mkdir(dir .. "/.git", "p")
