@@ -1,5 +1,9 @@
+local vault = vim.env.OBSIDIAN_VAULT
+vault = vim.fs.normalize(vault and vault ~= "" and vault or "~/Documents/obsidian/")
+
 return {
 	"obsidian-nvim/obsidian.nvim",
+	cond = vim.fn.isdirectory(vault) == 1,
 	version = "*", -- recommended, use latest release instead of latest commit
 	lazy = true,
 	ft = "markdown",
@@ -22,10 +26,8 @@ return {
 		workspaces = {
 			{
 				name = "sync",
-				path = vim.env.OBSIDIAN_VAULT or "~/Documents/obsidian/",
+				path = vault,
 			},
 		},
-
-		-- see below for full list of options 👇
 	},
 }
