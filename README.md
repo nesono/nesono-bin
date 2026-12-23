@@ -51,9 +51,10 @@ Press `<Space>bm` to edit the current file's path in Snacks. The path starts
 at the Obsidian vault, Git root, working directory, or file's parent, in
 that order. You can also type an absolute path, `~/`, or `../`.
 
-The list shows the contents of the directory in the input. Use ↑ and ↓ to
-select a folder and Tab to insert it before the filename. Enter accepts the
-typed path and Esc cancels. Neovim asks before creating missing directories.
+The list shows the contents of the directory in the input. Press Esc to
+enter normal mode, then use j and k to select a folder. Tab inserts it before
+the filename. Press i to resume editing, Enter to accept the path, or Esc in
+normal mode to cancel. Neovim asks before creating missing directories.
 
 The picker asks before saving unsaved changes and refuses to overwrite an
 existing destination. It saves the new file before removing the original. Attached

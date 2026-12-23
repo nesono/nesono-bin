@@ -33,12 +33,22 @@ end
 
 local picker = open()
 assert(picker.input:get() == "src/file.txt")
+local function keys(input)
+	vim.api.nvim_feedkeys(vim.keycode(input), "xt", false)
+	vim.wait(50)
+end
+keys("i<Esc>")
+assert(not picker.closed and vim.fn.mode() == "n")
+keys("j")
+assert(picker:current().text == "file.txt")
+keys("k")
+assert(picker:current().text == "sub/")
 picker.input:set(nil, "src/sub/file.txt")
 picker:find()
 assert(vim.wait(1000, function()
 	return picker:count() == 0
 end))
-picker:action("cancel")
+keys("<Esc>")
 vim.wait(100)
 assert(vim.api.nvim_buf_get_name(buf) == from)
 picker = open()

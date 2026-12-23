@@ -146,7 +146,6 @@ function M.open()
 		win = {
 			input = {
 				keys = {
-					["<Esc>"] = { "cancel", mode = { "i", "n" } },
 					["<Tab>"] = { "complete_dir", mode = { "i", "n" } },
 				},
 			},
