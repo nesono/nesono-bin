@@ -4,6 +4,11 @@ vault = vim.fs.normalize(vault and vault ~= "" and vault or "~/Documents/obsidia
 return {
 	"obsidian-nvim/obsidian.nvim",
 	cond = vim.fn.isdirectory(vault) == 1,
+	init = function()
+		require("config.usage").map("n", "<leader>ov", function()
+			require("oil").open(vault)
+		end, { desc = "Open Obsidian vault" })
+	end,
 	version = "*", -- recommended, use latest release instead of latest commit
 	lazy = true,
 	ft = "markdown",
