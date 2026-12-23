@@ -45,6 +45,22 @@ For a nice git setup (git needs to be installed already), invoke
 git_setup.sh
 ```
 
+## Move or rename a file in Neovim
+
+Press `<Space>bm` to edit the current file's path in Snacks. The path starts
+at the Obsidian vault, Git root, working directory, or file's parent, in
+that order. You can also type an absolute path, `~/`, or `../`.
+
+The list shows the contents of the directory in the input. Press Esc to
+enter normal mode, then use j and k to select a folder. Tab inserts it before
+the filename. Press i to resume editing, Enter to accept the path, or Esc in
+normal mode to cancel. Neovim asks before creating missing directories.
+
+The picker asks before saving unsaved changes and refuses to overwrite an
+existing destination. It saves the new file before removing the original. Attached
+language servers can update references, including Obsidian backlinks. Review
+and save any changed buffers.
+
 ## Obsidian vault location
 
 Neovim uses the maintained `obsidian-nvim/obsidian.nvim` fork with Snacks as its
