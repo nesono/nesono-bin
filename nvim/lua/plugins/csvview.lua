@@ -4,6 +4,7 @@ return {
 	---@type CsvView.Options
 	opts = {
 		parser = { comments = { "#", "//" } },
+		view = { display_mode = "border" },
 		keymaps = {
 			-- Text objects for selecting fields
 			textobject_field_inner = { "if", mode = { "o", "x" } },
@@ -17,6 +18,9 @@ return {
 			jump_next_row = { "<Enter>", mode = { "n", "v" } },
 			jump_prev_row = { "<S-Enter>", mode = { "n", "v" } },
 		},
+	},
+	keys = {
+		{ "<leader>cv", "<cmd>CsvViewToggle<cr>", desc = "Toggle CSV View" },
 	},
 	cmd = { "CsvViewEnable", "CsvViewDisable", "CsvViewToggle" },
 }
